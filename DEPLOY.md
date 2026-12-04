@@ -1,4 +1,4 @@
-# GitHub Pages 배포 가이드 — Partners Analytics v1.1
+# GitHub Pages 배포 가이드 — Partners Analytics v1.2
 
 빌드 과정이 없는 정적 페이지라서, 이 폴더의 파일을 GitHub 저장소에 올리고 Pages를 켜면 바로 배포됩니다.
 배포 주소는 `https://<GitHub 계정>.github.io/<저장소 이름>/` 입니다.
@@ -89,7 +89,7 @@ tools/              ← 원본 엑셀 → 배포용 CSV 변환 스크립트 (선
 ## 6. 새 버전 코드로 업데이트할 때
 
 새 zip을 받으면 2번과 같은 방법으로 **전체 파일을 다시 올려 덮어쓰기**하면 됩니다(`data/`는 운영 중인 파일을 유지하려면 빼고 올리세요).
-`index.html`이 CSS·JS를 `?v=1.1.0` 같은 버전 표시와 함께 불러오므로, 버전이 바뀌면 브라우저가 옛 코드를 붙잡고 있지 않습니다.
+`index.html`이 CSS·JS를 `?v=1.2.0` 같은 버전 표시와 함께 불러오므로, 버전이 바뀌면 브라우저가 옛 코드를 붙잡고 있지 않습니다.
 
 ## 7. (선택) Git 명령으로 올리기
 
@@ -97,7 +97,7 @@ tools/              ← 원본 엑셀 → 배포용 CSV 변환 스크립트 (선
 cd partners-analytics
 git init
 git add .
-git commit -m "Partners Analytics v1.1"
+git commit -m "Partners Analytics v1.2"
 git branch -M main
 git remote add origin https://github.com/<계정>/partners-analytics.git
 git push -u origin main

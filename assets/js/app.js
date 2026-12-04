@@ -12,7 +12,7 @@
     edition: 'Analytics',               // 1·2단계: Analytics  →  3단계(입점사용): 'PMS'
     audience: '내부 관리자',              // 3단계: '파트너' 등
     company: 'ThankQ Camping',
-    version: '1.1',
+    version: '1.2',
     title: 'Partners Analytics · ThankQ Camping',
     markSrc: (window.STAY_BRAND || {}).mark || 'assets/brand/thankq-mark.png',
     logoSrc: (window.STAY_BRAND || {}).logo || 'assets/brand/thankq-camping.png',
@@ -86,7 +86,7 @@
     iqA: null,         // 문의 분석 결과 {recs, issues}
     iqRef: null,       // 가장 최근 문의일
     qf: defaultInqFilters(),
-    settings: Object.assign({ theme: null, mask: true, collapsed: false }, U.store.get('stayDash.settings', {})),
+    settings: Object.assign({ theme: null, mask: true, snb: true }, U.store.get('stayDash.settings', {})),
     ui: {
       trendTab: 'booked', trendGran: 'day', trendMode: 'all', trendType: 'line',
       revBasis: 'booked', revGran: 'day', revType: 'line',
@@ -1969,7 +1969,7 @@
       if (v.group !== lastGroup) { lastGroup = v.group; nav.appendChild(h('div', { class: 'nav-group', text: v.group })); }
       const a = h('a', { class: 'nav-item' + (S.view === v.id ? ' on' : ''), href: '#' + v.id, 'aria-current': S.view === v.id ? 'page' : null, title: v.label },
         h('span', { class: 'nav-ico', html: I[v.icon] }), h('span', { class: 'nav-label', text: v.label }));
-      a.addEventListener('click', () => $('#app').classList.remove('nav-open'));
+      a.addEventListener('click', () => setNavOpen(false));
       nav.appendChild(a);
     });
     const foot = U.clear($('#sideFoot'));
@@ -2401,14 +2401,24 @@
     brand.setAttribute('aria-label', `${CONFIG.product} ${CONFIG.edition} — ${CONFIG.company}`);
     $('#crumbRoot').textContent = `${CONFIG.product} ${CONFIG.edition}`;
     $('#edBadge').textContent = CONFIG.audience;
-    $('#btnSidebar').innerHTML = I.sidebar;
     $('#btnMenu').innerHTML = I.menu;
     $('#btnUpload').innerHTML = I.history;
     $('#btnAlerts').insertAdjacentHTML('afterbegin', I.bell);
     $('#searchIco').innerHTML = I.search;
-    if (S.settings.collapsed) $('#app').classList.add('collapsed');
-    $('#btnSidebar').addEventListener('click', () => { $('#app').classList.toggle('collapsed'); S.settings.collapsed = $('#app').classList.contains('collapsed'); saveSettings(); setTimeout(() => { redraw(); fitBrand(); }, 20); });
-    $('#btnMenu').addEventListener('click', () => $('#app').classList.toggle('nav-open'));
+    // ---- 사이드 메뉴(SNB) 켜기/끄기: 상단 버튼 · 메뉴 오른쪽 가장자리 손잡이 · [ 키 (모바일은 햄버거·닫기·바깥 탭)
+    delete S.settings.collapsed;   // 이전 버전의 '아이콘만 보기' 설정은 더 이상 쓰지 않음
+    setSnb(S.settings.snb !== false, false);
+    $('#btnSidebar').addEventListener('click', () => setSnb($('#app').classList.contains('snb-off')));
+    $('#snbHandle').addEventListener('click', () => setSnb($('#app').classList.contains('snb-off')));
+    $('#app').addEventListener('transitionend', (e) => { if (e.target === $('#app') && e.propertyName === 'grid-template-columns') { redraw(); fitBrand(); } });
+    $('#btnMenu').addEventListener('click', () => setNavOpen(!$('#app').classList.contains('nav-open')));
+    $('#btnNavClose').innerHTML = I.close;
+    $('#btnNavClose').addEventListener('click', () => setNavOpen(false));
+    $('#navScrim').addEventListener('click', () => setNavOpen(false));
+    const tb = $('#topbar');
+    const onScroll = () => tb.classList.toggle('stuck', window.scrollY > 2);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     $('#btnTheme').addEventListener('click', () => {
       const cur = document.documentElement.dataset.theme;
       S.settings.theme = cur === 'dark' ? 'light' : 'dark';
@@ -2426,7 +2436,12 @@
     document.addEventListener('keydown', (e) => {
       const typing = /input|textarea|select/i.test(document.activeElement && document.activeElement.tagName);
       if ((e.key === '/' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); gs.focus(); }
-      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Escape') { closeDrawer(); setNavOpen(false); }
+      if (e.key === '[' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        if (window.matchMedia('(max-width: 960px)').matches) setNavOpen(!$('#app').classList.contains('nav-open'));
+        else setSnb($('#app').classList.contains('snb-off'));
+      }
     });
     $('#drawerBg').addEventListener('click', closeDrawer);
     $('#fileInput').addEventListener('change', (e) => { handleFiles(e.target.files, S.ui.uploadHint); S.ui.uploadHint = null; e.target.value = ''; });
@@ -2440,11 +2455,43 @@
     window.addEventListener('drop', (e) => { e.preventDefault(); depth = 0; ov.classList.remove('show'); if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files, S.view === 'users' || S.view === 'inquiries' ? S.view : null); });
     window.addEventListener('hashchange', route);
     let lastW = window.innerWidth;
-    window.addEventListener('resize', U.debounce(() => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; redraw(); } fitBrand(); }, 160));
+    window.addEventListener('resize', U.debounce(() => {
+      if (window.innerWidth !== lastW) { lastW = window.innerWidth; redraw(); }
+      if (!window.matchMedia('(max-width: 960px)').matches && $('#app').classList.contains('nav-open')) setNavOpen(false);
+      setSnb(!$('#app').classList.contains('snb-off'), false);   // 화면 폭이 바뀌면 메뉴 접근성 상태 다시 맞춤
+      fitBrand();
+    }, 160));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
     if (document.fonts) document.fonts.addEventListener('loadingdone', fitBrand);
-    $('#btnMenu').addEventListener('click', () => setTimeout(fitBrand, 30));
+    $('#btnMenu').addEventListener('click', () => setTimeout(fitBrand, 260));
     if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!S.settings.theme) { applyTheme(); redraw(); } });
+  }
+  /** 사이드 메뉴 켜기/끄기 (데스크톱). 상태는 브라우저에 저장 */
+  function setSnb(on, save = true) {
+    const app = $('#app');
+    const was = !app.classList.contains('snb-off');
+    app.classList.toggle('snb-off', !on);
+    const label = on ? '메뉴 숨기기 ( [ )' : '메뉴 펼치기 ( [ )';
+    [$('#btnSidebar'), $('#snbHandle')].forEach((b) => { b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', label); b.title = label; });
+    $('#btnSidebar').innerHTML = on ? I.panelClose : I.panelOpen;
+    $('#snbHandle').innerHTML = on ? I.chevL : I.chevR;
+    const desk = !window.matchMedia('(max-width: 960px)').matches;
+    if (desk) { if (on) $('#sidebar').removeAttribute('inert'); else $('#sidebar').setAttribute('inert', ''); }
+    if (save) { S.settings.snb = on; saveSettings(); }
+    if (was !== on) {
+      C.hideTip();
+      // 전환 애니메이션이 없을 때(동작 줄이기 설정 등)를 대비한 예비 재그리기
+      clearTimeout(setSnb.t);
+      setSnb.t = setTimeout(() => { redraw(); fitBrand(); }, 320);
+    }
+  }
+  /** 모바일 메뉴 열기/닫기 */
+  function setNavOpen(open) {
+    const app = $('#app');
+    if (!window.matchMedia('(max-width: 960px)').matches && open) return;
+    app.classList.toggle('nav-open', open);
+    $('#btnMenu').setAttribute('aria-expanded', String(open));
+    if (open) { $('#sidebar').removeAttribute('inert'); setTimeout(() => { const a = $('#nav .nav-item.on') || $('#nav .nav-item'); if (a) a.focus({ preventScroll: true }); }, 30); }
   }
   function openAlerts(anchor) {
     const old = $('.popover');

@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/brand/thankq-mark.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.2.0">
   <script>
     /* 첫 화면 깜빡임 방지: 저장된 테마를 먼저 적용 */
     (function () {
@@ -25,17 +25,23 @@
 <body>
   <div class="backdrop">
     <div class="app" id="app">
+      <script>/* 숨긴 메뉴 상태를 첫 화면부터 반영(깜빡임 방지) */try{if((JSON.parse(localStorage.getItem('stayDash.settings')||'{}')||{}).snb===false)document.getElementById('app').classList.add('snb-off')}catch(e){}</script>
       <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
-        <a class="brand" id="brand" href="#overview"><img class="brand-mark" src="assets/brand/thankq-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Partners</span><span class="brand-ed">Analytics</span></span></a>
+        <div class="brand-row">
+          <a class="brand" id="brand" href="#overview"><img class="brand-mark" src="assets/brand/thankq-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Partners</span><span class="brand-ed">Analytics</span></span></a>
+          <button class="icon-btn snb-close mobile-x" id="btnNavClose" type="button" aria-label="메뉴 닫기"></button>
+        </div>
         <nav class="nav" id="nav"></nav>
         <div class="side-foot" id="sideFoot"></div>
       </aside>
+      <button class="snb-handle" id="snbHandle" type="button" aria-controls="sidebar"></button>
+      <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
 
       <div class="main">
-        <header class="topbar">
+        <header class="topbar" id="topbar">
           <button class="icon-btn mobile-only" id="btnMenu" type="button" aria-label="메뉴 열기"></button>
           <img class="top-mark mobile-only" src="assets/brand/thankq-mark.png" alt="" width="26" height="26">
-          <button class="icon-btn desk-only" id="btnSidebar" type="button" aria-label="사이드바 접기/펼치기" title="사이드바 접기/펼치기"></button>
+          <button class="icon-btn desk-only" id="btnSidebar" type="button" aria-controls="sidebar"></button>
           <nav class="crumbs" aria-label="현재 위치">
             <span id="crumbRoot">Partners Analytics</span><span class="sep">/</span><span id="crumbGroup">예약 분석</span><span class="sep">/</span><span class="cur" id="crumbCurrent">개요</span>
           </nav>
@@ -79,12 +85,12 @@
 
   <noscript><p style="padding:24px">이 대시보드는 JavaScript가 필요합니다.</p></noscript>
 
-  <script src="assets/js/utils.js?v=1.1.0"></script>
-  <script src="assets/js/icons.js?v=1.1.0"></script>
-  <script src="assets/js/data.js?v=1.1.0"></script>
-  <script src="assets/js/users.js?v=1.1.0"></script>
-  <script src="assets/js/inquiries.js?v=1.1.0"></script>
-  <script src="assets/js/charts.js?v=1.1.0"></script>
-  <script src="assets/js/app.js?v=1.1.0"></script>
+  <script src="assets/js/utils.js?v=1.2.0"></script>
+  <script src="assets/js/icons.js?v=1.2.0"></script>
+  <script src="assets/js/data.js?v=1.2.0"></script>
+  <script src="assets/js/users.js?v=1.2.0"></script>
+  <script src="assets/js/inquiries.js?v=1.2.0"></script>
+  <script src="assets/js/charts.js?v=1.2.0"></script>
+  <script src="assets/js/app.js?v=1.2.0"></script>
 </body>
 </html>
