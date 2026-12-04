@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partners Analytics · ThankQ Camping</title>
+  <meta name="description" content="Partners Analytics — ThankQ Camping 입점사 숙박 예약 분석 대시보드">
+  <meta name="theme-color" content="#FF560B">
+  <meta name="robots" content="noindex, nofollow">  <!-- 내부 관리자용: 검색엔진 노출 차단 -->
+  <link rel="icon" type="image/png" href="assets/brand/thankq-mark.png">
+  <link rel="apple-touch-icon" href="assets/brand/thankq-mark.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.1.0">
+  <script>
+    /* 첫 화면 깜빡임 방지: 저장된 테마를 먼저 적용 */
+    (function () {
+      var t = null;
+      try { t = (JSON.parse(localStorage.getItem('stayDash.settings') || '{}') || {}).theme; } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="backdrop">
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+        <a class="brand" id="brand" href="#overview"><img class="brand-mark" src="assets/brand/thankq-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Partners</span><span class="brand-ed">Analytics</span></span></a>
+        <nav class="nav" id="nav"></nav>
+        <div class="side-foot" id="sideFoot"></div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-btn mobile-only" id="btnMenu" type="button" aria-label="메뉴 열기"></button>
+          <img class="top-mark mobile-only" src="assets/brand/thankq-mark.png" alt="" width="26" height="26">
+          <button class="icon-btn desk-only" id="btnSidebar" type="button" aria-label="사이드바 접기/펼치기" title="사이드바 접기/펼치기"></button>
+          <nav class="crumbs" aria-label="현재 위치">
+            <span id="crumbRoot">Partners Analytics</span><span class="sep">/</span><span id="crumbGroup">예약 분석</span><span class="sep">/</span><span class="cur" id="crumbCurrent">개요</span>
+          </nav>
+          <span class="ed-badge" id="edBadge">내부 관리자</span>
+          <div class="top-actions">
+            <label class="search">
+              <span id="searchIco" aria-hidden="true"></span>
+              <input id="globalSearch" type="search" placeholder="예약 검색" aria-label="예약 검색 (Enter)">
+              <kbd>⌘/</kbd>
+            </label>
+            <button class="icon-btn" id="btnTheme" type="button" aria-label="테마 전환"></button>
+            <button class="icon-btn" id="btnUpload" type="button" aria-label="데이터 갱신" title="데이터 갱신 (업로드)"></button>
+            <button class="icon-btn" id="btnAlerts" type="button" aria-label="데이터 점검 알림" title="데이터 점검"><span class="badge" style="display:none"></span></button>
+          </div>
+        </header>
+
+        <div class="filterbar" id="filterbar" role="toolbar" aria-label="필터"></div>
+        <div id="banner"></div>
+        <main class="view" id="view" aria-live="polite"></main>
+
+        <footer class="footer">
+          <span id="footBrand"></span>
+          <span id="footInfo"></span>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+    <div class="dropzone">
+      <div class="dz-ico"></div>
+      <div class="dz-title">여기에 놓으면 데이터를 불러옵니다</div>
+      <div class="dz-sub">XLSX · XLS · CSV</div>
+    </div>
+  </div>
+  <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm" multiple hidden>
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="예약 상세"></aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <noscript><p style="padding:24px">이 대시보드는 JavaScript가 필요합니다.</p></noscript>
+
+  <script src="assets/js/utils.js?v=1.1.0"></script>
+  <script src="assets/js/icons.js?v=1.1.0"></script>
+  <script src="assets/js/data.js?v=1.1.0"></script>
+  <script src="assets/js/users.js?v=1.1.0"></script>
+  <script src="assets/js/inquiries.js?v=1.1.0"></script>
+  <script src="assets/js/charts.js?v=1.1.0"></script>
+  <script src="assets/js/app.js?v=1.1.0"></script>
+</body>
+</html>

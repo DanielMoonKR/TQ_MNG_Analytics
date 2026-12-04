@@ -1,0 +1,45 @@
+/* 정적 SVG 아이콘 (내부 상수만 innerHTML로 사용) */
+(function (global) {
+  'use strict';
+  const s = (body, extra = '') =>
+    `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${body}</svg>`;
+  global.ICONS = {
+    pie: s('<path d="M12 3v9h9"/><path d="M21 12a9 9 0 1 1-9-9"/><path d="M12 3a9 9 0 0 1 9 9" fill="currentColor" stroke="none" opacity=".9"/>'),
+    bag: s('<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9h16"/><path d="M9 12.5a3 3 0 0 0 6 0"/>'),
+    xcircle: s('<circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/>'),
+    folder: s('<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10h17"/>'),
+    chat: s('<path d="M4.5 6.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-5.2L8 19.4V16H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 8.8h7M8.5 11.8h4.5"/>'),
+    flag: s('<path d="M5.5 20.5V4"/><path d="M5.5 4.5h11l-2.2 3.8 2.2 3.8h-11"/>'),
+    layers: s('<path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5" opacity=".55"/>'),
+    users: s('<circle cx="9" cy="9" r="3.2"/><path d="M3.5 18.5c.9-2.8 3-4.2 5.5-4.2s4.6 1.4 5.5 4.2"/><circle cx="16.6" cy="8.4" r="2.5"/><path d="M15.6 13.4c2.4-.2 4.2 1.1 4.9 3.6"/>'),
+    user: s('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.6"/><path d="M8.3 16.6c.8-1.6 2.1-2.4 3.7-2.4s2.9.8 3.7 2.4"/>'),
+    calendar: s('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h2M14 13.5h2M8 17h2"/>'),
+    list: s('<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+    database: s('<ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6"/><path d="M4.5 12v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/>'),
+    sidebar: s('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9 4.5v15"/>'),
+    star: s('<path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8z"/>'),
+    search: s('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>', 'width="15" height="15"'),
+    sun: s('<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'),
+    moon: s('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
+    history: s('<path d="M3.8 12a8.2 8.2 0 1 0 2.4-5.8"/><path d="M3.5 4.5v3.8h3.8"/><path d="M12 8v4.3l2.8 1.8"/>'),
+    bell: s('<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/>'),
+    upload: s('<path d="M12 15.5V4.5M7.5 8.8 12 4.5l4.5 4.3"/><path d="M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/>'),
+    download: s('<path d="M12 4.5v11M7.5 11.2 12 15.5l4.5-4.3"/><path d="M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/>'),
+    more: s('<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>'),
+    chevron: s('<path d="m7 10 5 5 5-5"/>', 'width="14" height="14"'),
+    chevL: s('<path d="m14.5 6-6 6 6 6"/>'),
+    chevR: s('<path d="m9.5 6 6 6-6 6"/>'),
+    chart: s('<path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6"/>'),
+    trendUp: s('<path d="m4 16.5 5.5-5.5 3.5 3.5L20 7.5"/><path d="M14.5 7.5H20V13"/>'),
+    trendDown: s('<path d="m4 7.5 5.5 5.5 3.5-3.5 7 7"/><path d="M14.5 16.5H20V11"/>'),
+    file: s('<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/>'),
+    close: s('<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>'),
+    check: s('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+    info: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>'),
+    alert: s('<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.2"/>'),
+    spark: s('<path d="M12 3.5 13.9 10l6.6 2-6.6 2L12 20.5 10.1 14l-6.6-2 6.6-2z"/>'),
+    reset: s('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>'),
+    menu: s('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+    table: s('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>'),
+  };
+})(window);
